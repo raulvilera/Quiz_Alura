@@ -17,6 +17,24 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      /* Atividade encerrada para os alunos em 15/12/2026, a pedido do professor.
+         A área do professor (sem ?modo=aluno) continua acessível. Para reabrir, retire este script. */
+      if (new URLSearchParams(location.search).get('modo') === 'aluno') {
+        document.addEventListener('DOMContentLoaded', function () {
+          var d = document.createElement('div');
+          d.setAttribute('role', 'alertdialog');
+          d.setAttribute('aria-label', 'Atividade encerrada');
+          d.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:radial-gradient(ellipse at 50% 0,#0f3a5c,#071525 65%);display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;text-align:center';
+          d.innerHTML = '<div style="max-width:440px"><div style="font-size:52px;line-height:1">🔒</div>' +
+            '<h1 style="font-size:26px;margin:14px 0 8px">Atividade encerrada</h1>' +
+            '<p style="font-size:16px;line-height:1.5;opacity:.88;margin:0">O recebimento de respostas do Desafio Digital foi encerrado pelo professor. ' +
+            'Se você ainda precisava entregar esta atividade, fale com o seu professor.</p></div>';
+          document.body.appendChild(d);
+          document.documentElement.style.overflow = 'hidden';
+        });
+      }
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
